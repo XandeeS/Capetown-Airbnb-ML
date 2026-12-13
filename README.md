@@ -32,8 +32,8 @@ Projeto de Aprendizagem Automática focado na previsão de sucesso de anúncios 
 
 1. Clonar o repositório:
    ```bash
-   git clone [https://github.com/XandeeS/capetown-airbnb-ml.git](https://github.com/XandeeS/capetown-airbnb-ml.git)
-   cd capetown-airbnb-ml
+   git clone https://github.com/XandeeS/Capetown-Airbnb-ML.git
+   cd Capetown-Airbnb-ML
    ```
 
 2. Instalar as dependências:
