@@ -1,0 +1,16 @@
+# Ambientes virtuais e Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Sistema Operativo e editores
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Dataset bruto (>25 MB)
+raw/ct.csv
