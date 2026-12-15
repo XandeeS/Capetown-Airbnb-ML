@@ -1,18 +1,18 @@
-# Cape Town Airbnb Listings — Análise e Machine Learning
+# Cape Town Airbnb Listings — Analysis & Machine Learning
 
-Projeto de Aprendizagem Automática focado na previsão de sucesso de anúncios da plataforma Airbnb em Cape Town (26 877 registos) e na segmentação de perfis de alojamento através de técnicas não supervisionadas.
+Machine Learning project focused on predicting the success of Airbnb listings in Cape Town (26,877 records) and segmenting accommodation profiles using unsupervised learning techniques.
 
 ---
 
-## Estrutura do Projeto
+## Project Structure
 
 ```text
 ├── raw/
-│   └── ct.csv                  # Dataset bruto de anúncios Airbnb (Cape Town)
+│   └── ct.csv                  # Raw Airbnb listings dataset (Cape Town)
 ├── notebooks/
-│   └── main.ipynb              # Pré-processamento, modelação supervisionada, PCA e K-Means
+│   └── main.ipynb              # Preprocessing, supervised modeling, PCA, and K-Means
 ├── docs/
-│   └── Relatorio_AA.docx       # Relatório técnico do projeto (Partes 1 e 2)
+│   └── Relatorio_AA.docx       # Technical project report (Parts 1 and 2)
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -20,28 +20,28 @@ Projeto de Aprendizagem Automática focado na previsão de sucesso de anúncios 
 
 ---
 
-## Metodologia e Principais Resultados
+## Methodology and Main Results
 
-- **Pré-processamento:** Tratamento de valores em falta (imputação agrupada por `bedrooms`), *One-Hot Encoding* em `room_type`, cálculo dos limiares da variável alvo (`target = 1` para `review_scores_rating` $\ge Q_3$ e `number_of_reviews` $\ge Q_2$), escalonamento com `MinMaxScaler` e balanceamento com `SMOTE` apenas no conjunto de treino para evitar *data leakage*.
-- **Modelos Supervisionados (Classificação):** Comparação entre Regressão Logística, KNN, Nearest Centroid e Decision Tree. Devido ao desequilíbrio de classes no conjunto de teste, a **Decision Tree** obteve o melhor equilíbrio global (**F1-Score: 0.102**, Accuracy: 0.739), enquanto **Nearest Centroid** (recall: 0.898) e **Regressão Logística** (recall: 0.753) identificaram mais casos positivos à custa de mais falsos positivos.
-- **PCA e Clustering (K-Means):** Redução para 6 componentes principais (~81% da variância explicada) e agrupamento com $k = 2$ (Silhouette Score $\approx 0.87$), separando **Alojamento Convencional** (>98% dos anúncios: apartamentos inteiros e quartos privados) de **Alojamento Atípico** (quartos de hotel e partilhados).
+- **Preprocessing:** Missing value handling (grouped imputation by `bedrooms`), *One-Hot Encoding* on `room_type`, target variable threshold calculation (`target = 1` for `review_scores_rating` $\ge Q_3$ and `number_of_reviews` $\ge Q_2$), scaling with `MinMaxScaler`, and balancing with `SMOTE` only on the training set to avoid *data leakage*.
+- **Supervised Models (Classification):** Comparison between Logistic Regression, KNN, Nearest Centroid, and Decision Tree. Due to class imbalance in the test set, **Decision Tree** achieved the best overall balance (**F1-Score: 0.102**, Accuracy: 0.739), while **Nearest Centroid** (recall: 0.898) and **Logistic Regression** (recall: 0.753) identified more positive cases at the expense of more false positives.
+- **PCA and Clustering (K-Means):** Reduction to 6 principal components (~81% of explained variance) and clustering with $k = 2$ (Silhouette Score $\approx 0.87$), separating **Conventional Accommodation** (>98% of listings: entire apartments and private rooms) from **Atypical Accommodation** (hotel and shared rooms).
 
 ---
 
-## Como Executar
+## How to Run
 
-1. Clonar o repositório:
+1. Clone the repository:
    ```bash
-   git clone https://github.com/XandeeS/Capetown-Airbnb-ML.git
+   git clone [https://github.com/XandeeS/Capetown-Airbnb-ML.git](https://github.com/XandeeS/Capetown-Airbnb-ML.git)
    cd Capetown-Airbnb-ML
    ```
 
-2. Instalar as dependências:
+2. Install the dependencies:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Abrir o notebook:
+3. Open the notebook:
    ```bash
    jupyter notebook notebooks/main.ipynb
    ```
