@@ -2,7 +2,7 @@
 
 Machine Learning project focused on predicting the success of Airbnb listings in Cape Town (26,877 records) and segmenting accommodation profiles using unsupervised learning techniques.
 
-**Authors:** Alexandre Sousa and Gustavo Araújo
+**Authors:** Alexandre Sousa and Joseph Vickers
 
 ---
 
