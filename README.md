@@ -2,17 +2,18 @@
 
 Machine Learning project focused on predicting the success of Airbnb listings in Cape Town (26,877 records) and segmenting accommodation profiles using unsupervised learning techniques.
 
+**Authors:** Alexandre Sousa and Gustavo Araújo
+
 ---
 
 ## Project Structure
 
 ```text
-├── raw/
-│   └── ct.csv                  # Raw Airbnb listings dataset (Cape Town)
+├── raw/                        # Place ct.csv here (not included, see "How to Run")
 ├── notebooks/
 │   └── main.ipynb              # Preprocessing, supervised modeling, PCA, and K-Means
 ├── docs/
-│   └── Relatorio_AA.docx       # Technical project report (Parts 1 and 2)
+│   └── Relatorio_AA.docx       # Technical project report (in Portuguese)
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -22,9 +23,14 @@ Machine Learning project focused on predicting the success of Airbnb listings in
 
 ## Methodology and Main Results
 
-- **Preprocessing:** Missing value handling (grouped imputation by `bedrooms`), *One-Hot Encoding* on `room_type`, target variable threshold calculation (`target = 1` for `review_scores_rating` $\ge Q_3$ and `number_of_reviews` $\ge Q_2$), scaling with `MinMaxScaler`, and balancing with `SMOTE` only on the training set to avoid *data leakage*.
-- **Supervised Models (Classification):** Comparison between Logistic Regression, KNN, Nearest Centroid, and Decision Tree. Due to class imbalance in the test set, **Decision Tree** achieved the best overall balance (**F1-Score: 0.102**, Accuracy: 0.739), while **Nearest Centroid** (recall: 0.898) and **Logistic Regression** (recall: 0.753) identified more positive cases at the expense of more false positives.
-- **PCA and Clustering (K-Means):** Reduction to 6 principal components (~81% of explained variance) and clustering with $k = 2$ (Silhouette Score $\approx 0.87$), separating **Conventional Accommodation** (>98% of listings: entire apartments and private rooms) from **Atypical Accommodation** (hotel and shared rooms).
+- **Preprocessing:** Missing value handling (grouped imputation by `bedrooms`), one-hot encoding of `room_type`, and scaling with `MinMaxScaler`. A listing counts as successful (`target = 1`) when `review_scores_rating` is at or above the third quartile and `number_of_reviews` is at or above the median. `SMOTE` was applied only to the training set to avoid data leakage.
+- **Supervised models (classification):** Comparison between Logistic Regression, KNN, Nearest Centroid, and Decision Tree. **Decision Tree** achieved the best overall balance (F1-score: 0.102, accuracy: 0.739), while **Nearest Centroid** (recall: 0.898) and **Logistic Regression** (recall: 0.753) found more of the successful listings at the expense of more false positives.
+- **PCA and clustering (K-Means):** Reduction to 6 principal components (~81% of explained variance) and clustering with k = 2 (silhouette score ≈ 0.87), separating **conventional accommodation** (>98% of listings: entire apartments and private rooms) from **atypical accommodation** (hotel and shared rooms).
+
+## Limitations
+
+- Successful listings are a small minority of the data, and the low F1-score shows that none of the models predicts them reliably yet.
+- The two clusters are very uneven, so the high silhouette score mostly reflects a small group of unusual listings.
 
 ---
 
@@ -32,16 +38,18 @@ Machine Learning project focused on predicting the success of Airbnb listings in
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/XandeeS/Capetown-Airbnb-ML.git](https://github.com/XandeeS/Capetown-Airbnb-ML.git)
+   git clone https://github.com/XandeeS/Capetown-Airbnb-ML.git
    cd Capetown-Airbnb-ML
    ```
 
-2. Install the dependencies:
+2. Place the dataset file `ct.csv` inside the `raw/` folder. It is not included in the repository because of its size (about 59 MB).
+
+3. Install the dependencies:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Open the notebook:
+4. Open the notebook:
    ```bash
    jupyter notebook notebooks/main.ipynb
    ```
